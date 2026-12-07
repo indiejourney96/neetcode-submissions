@@ -31,3 +31,8 @@ class Solution {
         return -1;
     }
 }
+
+
+// Binary Search 
+// Time Complexity: O(n log n)
+// Space Complexity: O(1)
