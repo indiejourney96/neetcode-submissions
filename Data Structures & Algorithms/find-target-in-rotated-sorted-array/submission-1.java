@@ -34,5 +34,5 @@ class Solution {
 
 
 // Binary Search 
-// Time Complexity: O(n log n)
+// Time Complexity: O(log n)
 // Space Complexity: O(1)
