@@ -44,16 +44,17 @@ class Solution {
             }
 
             // Case 3: Two children
-            TreeNode successor = root.right;
+            TreeNode successor = root.right; //Go to right subtree
             
-            // Find the smallest node in a subtree
             while (successor.left != null) {
-                successor = successor.left;
+                successor = successor.left; //Find the in-order successor in right subtree
             }
 
-            root.val = successor.val;
+            root.val = successor.val; //Copy its value up to replace the deleted node's value
 
-            root.right = deleteNode(root.right, successor.val);
+            //Delete the original successor from the right subtree
+            root.right = deleteNode(root.right, successor.val); 
+            
         }
 
         return root;
@@ -65,3 +66,28 @@ class Solution {
 // Space Complexity: O(h)
 
 // h = height of given binary search tree
+
+// Case 3 code logic 
+            // We need a replacement value that keeps the BST valid:
+            //   - Must be LARGER than everything in the left subtree
+            //   - Must be SMALLER than everything in the right subtree
+            //
+            // The PERFECT candidate is the IN-ORDER SUCCESSOR:
+            // the SMALLEST value in the RIGHT subtree.
+            // Find it by going right once, then as far left as possible.
+            //
+            // Example — deleting 5:
+            //       5          →        6
+            //      / \                 / \
+            //     3   8              3   8
+            //        / \                  \
+            //       6   9                  9
+            //       ↑
+            //   successor (smallest in right subtree)
+            //
+            // Step 1: Find the in-order successor (leftmost node in right subtree)
+            // Step 2: Copy its value up to replace the deleted node's value
+            // Step 3: Delete the original successor from the right subtree
+            //         (it's now a duplicate and guaranteed to be easy to delete
+            //          since the leftmost node has no left child)
+            // ---------------------------------------------------
