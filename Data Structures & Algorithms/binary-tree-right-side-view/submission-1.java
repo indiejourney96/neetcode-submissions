@@ -16,28 +16,28 @@
 
 class Solution {
     public List<Integer> rightSideView(TreeNode root) {
-    List<Integer> res = new ArrayList<>();
-    Queue<TreeNode> queue = new LinkedList<>();
+        List<Integer> res = new ArrayList<>();
+        Queue<TreeNode> queue = new LinkedList<>();
 
-    if (root == null) return res;
+        if (root == null) return res;
 
-    queue.offer(root);
+        queue.offer(root);
 
-    while (!queue.isEmpty()){
-        TreeNode rightSide = null;
-        int queueSize = queue.size();
-        for (int i = 0; i < queueSize ;i++){
-            TreeNode node = queue.poll();
-            // The last node processed at this level is the rightmost node
-            rightSide = node;
-            if (node.left != null){
-                queue.offer(node.left);
+        while (!queue.isEmpty()){
+            TreeNode rightSide = null;
+            int queueSize = queue.size();
+            for (int i = 0; i < queueSize ;i++){
+                TreeNode node = queue.poll();
+                // The last node processed at this level is the rightmost node
+                rightSide = node;
+                if (node.left != null){
+                    queue.offer(node.left);
+                }
+                if (node.right != null){
+                    queue.offer(node.right);
+                }
             }
-            if (node.right != null){
-                queue.offer(node.right);
-            }
-        }
-        res.add(rightSide.val);
+            res.add(rightSide.val);
         }
     return res;
     }
