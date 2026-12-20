@@ -9,10 +9,13 @@
 
 public class Solution extends GuessGame {
     public int guessNumber(int n) {
-    for (int num = 1; num <= n; num++) {
-                    if (guess(num) == 0) return num;
-                            }
-                    return n;
-
+        for (int num = 1; num <= n; num++){
+            if (guess(num) == 0) return num;
+        }   
+        return n;
     }
 }
+
+// Linear Search (Brute Force)
+// Time Complexity: O(n)
+// Space Complexity: O(1)
